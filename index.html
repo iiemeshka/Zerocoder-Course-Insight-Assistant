@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Внутренний ассистент Zerocoder для анализа вопросов студентов и подготовки материалов для команды.">
+  <title>Zerocoder Course Insight Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-shell">
+        <article class="auth-intro">
+          <a class="brand brand-light" href="#" aria-label="Zerocoder Course Insight Assistant">
+            <span class="brand-mark">Z</span>
+            <span>Zerocoder</span>
+          </a>
+
+          <div class="auth-copy">
+            <p class="eyebrow eyebrow-light">Внутренний AI-инструмент</p>
+            <h1>Превращаем вопросы студентов в решения для всей команды</h1>
+            <p>
+              Course Insight Assistant помогает кураторам отвечать быстрее,
+              методистам улучшать уроки, а отделу продаж лучше понимать аудиторию.
+            </p>
+          </div>
+
+          <div class="benefit-list">
+            <div class="benefit-item">
+              <span class="benefit-icon">01</span>
+              <div>
+                <strong>Готовый ответ куратору</strong>
+                <span>Вежливо, понятно и по существу</span>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">02</span>
+              <div>
+                <strong>Материалы для урока</strong>
+                <span>Пробелы, FAQ и чек-листы</span>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">03</span>
+              <div>
+                <strong>Инсайты для роста</strong>
+                <span>Боли, возражения и идеи контента</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="auth-note">MVP работает локально и не передает данные на сервер.</p>
+        </article>
+
+        <article class="auth-panel">
+          <div class="auth-panel-header">
+            <div class="mobile-brand">
+              <span class="brand-mark">Z</span>
+              <span>Zerocoder</span>
+            </div>
+            <p class="eyebrow">Добро пожаловать</p>
+            <h2 id="authPanelTitle">Войдите в рабочее пространство</h2>
+            <p id="authPanelDescription">Все данные останутся в вашем браузере.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Авторизация">
+            <button class="auth-tab active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Вход</button>
+            <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Регистрация</button>
+          </div>
+
+          <form class="auth-form active" id="loginForm" novalidate>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="loginEmail" placeholder="name@zerocoder.ru" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <span class="password-control">
+                <input type="password" id="loginPassword" placeholder="Введите пароль" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" data-password-target="loginPassword" aria-label="Показать пароль">Показать</button>
+              </span>
+            </label>
+            <p class="form-message" id="loginMessage" role="alert"></p>
+            <button class="button button-primary button-wide" type="submit">Войти</button>
+            <button class="demo-login" id="demoLoginButton" type="button">Войти в демо-аккаунт</button>
+          </form>
+
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="field-row">
+              <label class="field">
+                <span>Имя</span>
+                <input type="text" id="registerName" placeholder="Анна" autocomplete="name" required>
+              </label>
+              <label class="field">
+                <span>Роль</span>
+                <select id="registerRole" required>
+                  <option value="">Выберите роль</option>
+                  <option value="Куратор">Куратор</option>
+                  <option value="Методист">Методист</option>
+                  <option value="Продажи">Продажи</option>
+                  <option value="Руководитель">Руководитель</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="registerEmail" placeholder="name@zerocoder.ru" autocomplete="email" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Пароль</span>
+                <span class="password-control">
+                  <input type="password" id="registerPassword" placeholder="От 6 символов" autocomplete="new-password" minlength="6" required>
+                  <button class="password-toggle" type="button" data-password-target="registerPassword" aria-label="Показать пароль">Показать</button>
+                </span>
+              </label>
+              <label class="field">
+                <span>Повторите пароль</span>
+                <span class="password-control">
+                  <input type="password" id="registerConfirmPassword" placeholder="Еще раз" autocomplete="new-password" minlength="6" required>
+                  <button class="password-toggle" type="button" data-password-target="registerConfirmPassword" aria-label="Показать пароль">Показать</button>
+                </span>
+              </label>
+            </div>
+            <p class="form-message" id="registerMessage" role="alert"></p>
+            <button class="button button-primary button-wide" type="submit">Зарегистрироваться</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section class="app-screen hidden" id="appScreen">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#workspace">
+          <span class="brand-mark">Z</span>
+          <span class="brand-name">Zerocoder</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Основная навигация">
+          <a class="nav-link active" href="#workspace">
+            <span class="nav-icon">✦</span>
+            <span>Анализ вопроса</span>
+          </a>
+          <a class="nav-link" href="#statistics">
+            <span class="nav-icon">▥</span>
+            <span>Статистика</span>
+          </a>
+          <a class="nav-link" href="#resultsSection">
+            <span class="nav-icon">◫</span>
+            <span>Результаты</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-card">
+            <span class="user-avatar" id="sidebarAvatar">А</span>
+            <div>
+              <strong id="sidebarUserName">Пользователь</strong>
+              <span id="sidebarUserRole">Роль</span>
+            </div>
+          </div>
+          <button class="logout-button" id="logoutButton" type="button">
+            <span>↗</span>
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню">☰</button>
+          <div>
+            <p class="topbar-kicker">Course Insight Assistant</p>
+            <h2 id="welcomeTitle">Добрый день!</h2>
+          </div>
+          <div class="topbar-meta">
+            <span class="status-dot"></span>
+            Данные сохраняются локально
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="hero-section" id="workspace">
+            <div>
+              <p class="eyebrow">Рабочее пространство</p>
+              <h1>Разберем вопрос студента</h1>
+              <p>Добавьте вопрос и контекст урока. Ассистент подготовит материалы для куратора, методиста и продаж.</p>
+            </div>
+            <div class="hero-badge">
+              <span>Локальный анализ</span>
+              <strong>Без передачи данных</strong>
+            </div>
+          </section>
+
+          <section class="workspace-grid">
+            <article class="panel analysis-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-number">01</span>
+                  <div>
+                    <h3>Вопрос студента</h3>
+                    <p>Опишите ситуацию максимально близко к оригиналу.</p>
+                  </div>
+                </div>
+                <span class="required-note">* Обязательные поля</span>
+              </div>
+
+              <form id="analysisForm">
+                <label class="field field-large">
+                  <span>Текст вопроса *</span>
+                  <textarea id="studentQuestion" rows="7" maxlength="2000" placeholder="Например: Я сделал проект, но не понимаю, нужно отправить ZIP-архив или только ссылку на результат?" required></textarea>
+                  <small><span id="questionCounter">0</span> / 2000</small>
+                </label>
+
+                <div class="field-row analysis-fields">
+                  <label class="field">
+                    <span>Урок или тема *</span>
+                    <input type="text" id="lessonTopic" placeholder="Например, Публикация Flask-приложения" required>
+                  </label>
+                  <label class="field">
+                    <span>Источник вопроса</span>
+                    <select id="questionSource">
+                      <option value="Чат">Чат</option>
+                      <option value="Домашнее задание">Домашнее задание</option>
+                      <option value="Техподдержка">Техподдержка</option>
+                      <option value="Вебинар">Вебинар</option>
+                      <option value="Другое">Другое</option>
+                    </select>
+                  </label>
+                </div>
+
+                <p class="form-message" id="analysisMessage" role="alert"></p>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit">
+                    <span>✦</span>
+                    Проанализировать
+                  </button>
+                  <button class="button button-secondary" id="clearButton" type="button">Очистить</button>
+                </div>
+              </form>
+            </article>
+
+            <aside class="demo-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <span class="section-number">02</span>
+                  <div>
+                    <h3>Демо-сценарии</h3>
+                    <p>Подставьте пример в один клик.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-list" id="demoList"></div>
+              <div class="tip-card">
+                <span class="tip-icon">i</span>
+                <p><strong>Подсказка</strong> Чем точнее тема урока, тем полезнее будет методический материал.</p>
+              </div>
+            </aside>
+          </section>
+
+          <section class="statistics-section" id="statistics">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Динамика обращений</p>
+                <h2>Статистика команды</h2>
+              </div>
+              <button class="text-button danger" id="resetStatsButton" type="button">Сбросить статистику</button>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card stat-primary">
+                <span class="stat-label">Всего обработано</span>
+                <strong id="totalQuestions">0</strong>
+                <span class="stat-caption">вопросов студентов</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Частая категория</span>
+                <strong class="stat-text" id="topCategory">Нет данных</strong>
+                <span class="stat-caption">по всем обращениям</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Высокая срочность</span>
+                <strong id="highUrgencyCount">0</strong>
+                <span class="stat-caption">требуют внимания</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Улучшения уроков</span>
+                <strong id="methodImprovements">0</strong>
+                <span class="stat-caption">сгенерировано</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Инсайты для продаж</span>
+                <strong id="salesInsights">0</strong>
+                <span class="stat-caption">готово к работе</span>
+              </article>
+              <article class="stat-card top-lessons-card">
+                <span class="stat-label">Топ-3 урока</span>
+                <ol class="top-lessons" id="topLessons">
+                  <li><span>Пока нет данных</span><b>0</b></li>
+                </ol>
+              </article>
+            </div>
+          </section>
+
+          <section class="results-section hidden" id="resultsSection">
+            <div class="section-header results-header">
+              <div>
+                <p class="eyebrow">Результат анализа</p>
+                <h2>Материалы готовы</h2>
+                <p id="resultMeta">Категория и срочность определены по ключевым словам.</p>
+              </div>
+              <button class="button button-secondary" id="scrollToFormButton" type="button">Новый анализ</button>
+            </div>
+
+            <div class="result-overview">
+              <article class="summary-card">
+                <span class="result-icon violet">✦</span>
+                <div>
+                  <span class="result-label">Краткая суть вопроса</span>
+                  <p id="summaryResult"></p>
+                </div>
+              </article>
+              <article class="classification-card">
+                <div>
+                  <span class="result-label">Категория</span>
+                  <strong id="categoryResult"></strong>
+                </div>
+                <div>
+                  <span class="result-label">Срочность</span>
+                  <span class="urgency-badge" id="urgencyResult"></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="results-grid">
+              <article class="result-card accent-purple">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon violet">💬</span>
+                    <h3>Ответ студенту</h3>
+                  </div>
+                  <button class="copy-button" type="button" data-copy-target="studentAnswer">Скопировать ответ</button>
+                </div>
+                <div class="result-content" id="studentAnswer"></div>
+              </article>
+
+              <article class="result-card">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon amber">◇</span>
+                    <h3>Методический пробел</h3>
+                  </div>
+                </div>
+                <div class="result-content" id="methodGap"></div>
+              </article>
+
+              <article class="result-card">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon green">▤</span>
+                    <h3>Готовый текст для урока</h3>
+                  </div>
+                  <button class="copy-button" type="button" data-copy-target="lessonText">Скопировать текст для урока</button>
+                </div>
+                <div class="result-content" id="lessonText"></div>
+              </article>
+
+              <article class="result-card">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon blue">?</span>
+                    <h3>FAQ-блок</h3>
+                  </div>
+                  <button class="copy-button" type="button" data-copy-target="faqBlock">Скопировать FAQ</button>
+                </div>
+                <div class="result-content" id="faqBlock"></div>
+              </article>
+
+              <article class="result-card">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon cyan">✓</span>
+                    <h3>Чек-лист для студента</h3>
+                  </div>
+                  <button class="copy-button" type="button" data-copy-target="studentChecklist">Скопировать чек-лист</button>
+                </div>
+                <div class="result-content" id="studentChecklist"></div>
+              </article>
+
+              <article class="result-card sales-card">
+                <div class="result-card-heading">
+                  <div>
+                    <span class="result-icon pink">↗</span>
+                    <h3>Материал для отдела продаж</h3>
+                  </div>
+                  <button class="copy-button" type="button" data-copy-target="salesMaterial">Скопировать материал для продаж</button>
+                </div>
+                <div class="result-content sales-content" id="salesMaterial"></div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <footer>
+          <span>© 2026 Zerocoder</span>
+          <span>Course Insight Assistant · MVP</span>
+        </footer>
+      </div>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <span class="modal-icon">!</span>
+      <h3 id="modalTitle">Сбросить статистику?</h3>
+      <p>Все локальные записи об анализах будут удалены. Это действие нельзя отменить.</p>
+      <div class="modal-actions">
+        <button class="button button-secondary" id="cancelResetButton" type="button">Отмена</button>
+        <button class="button button-danger" id="confirmResetButton" type="button">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
